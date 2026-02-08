@@ -1,0 +1,59 @@
+{
+  "id": "wecom",
+  "channels": ["wecom"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "tunnel": {
+        "type": "object",
+        "description": "Cloudflare Tunnel configuration for exposing webhook to the internet",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "Enable automatic Cloudflare Tunnel for webhook"
+          },
+          "provider": {
+            "type": "string",
+            "enum": ["cloudflare"],
+            "default": "cloudflare",
+            "description": "Tunnel provider (currently only cloudflare is supported)"
+          },
+          "cloudflare": {
+            "type": "object",
+            "description": "Cloudflare-specific tunnel settings",
+            "properties": {
+              "apiToken": {
+                "type": "string",
+                "description": "Cloudflare API Token with Tunnel:Edit and DNS:Edit permissions"
+              },
+              "accountId": {
+                "type": "string",
+                "description": "Cloudflare Account ID"
+              },
+              "zoneId": {
+                "type": "string",
+                "description": "Cloudflare Zone ID for the domain"
+              },
+              "hostname": {
+                "type": "string",
+                "description": "Public hostname for the tunnel (e.g. wecom.example.com)"
+              }
+            },
+            "required": ["apiToken", "accountId", "zoneId", "hostname"]
+          },
+          "cloudflaredPath": {
+            "type": "string",
+            "description": "Custom path to cloudflared binary (defaults to searching PATH)"
+          }
+        }
+      }
+    }
+  },
+  "uiHints": {
+    "tunnel.cloudflare.apiToken": {
+      "sensitive": true
+    }
+  }
+}

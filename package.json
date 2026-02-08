@@ -1,0 +1,37 @@
+{
+  "name": "@openclaw/wecom",
+  "version": "1.0.0",
+  "description": "OpenClaw WeCom (企业微信) channel plugin for internal apps",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./index.ts",
+  "dependencies": {
+    "fast-xml-parser": "^4.5.3",
+    "zod": "^4.3.6"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "channel": {
+      "id": "wecom",
+      "label": "WeCom",
+      "selectionLabel": "WeCom (企业微信自建应用)",
+      "docsPath": "/channels/wecom",
+      "docsLabel": "wecom",
+      "blurb": "Enterprise WeChat internal app via callback + send API.",
+      "order": 80,
+      "aliases": [
+        "wework",
+        "qiwei",
+        "wxwork"
+      ],
+      "quickstartAllowFrom": true
+    },
+    "install": {
+      "npmSpec": "@openclaw/wecom",
+      "localPath": "extensions/wecom",
+      "defaultChoice": "npm"
+    }
+  }
+}
